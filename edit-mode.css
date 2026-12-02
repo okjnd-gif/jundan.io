@@ -1,0 +1,198 @@
+.edit-pin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(4, 5, 13, 0.82);
+    backdrop-filter: blur(12px);
+}
+
+.edit-pin-overlay[hidden],
+.edit-toolbar[hidden] {
+    display: none;
+}
+
+.edit-pin-panel {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    width: min(420px, 100%);
+    padding: 30px;
+    border: 1px solid rgba(0, 245, 212, 0.3);
+    border-radius: 22px;
+    background: #0e122a;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.edit-pin-panel h2 {
+    margin: 0;
+    color: #fff;
+    font: 700 1.5rem 'Space Grotesk', sans-serif;
+}
+
+.edit-eyebrow {
+    margin: 0;
+    color: #00f5d4;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.edit-description {
+    margin: 0 0 8px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.edit-pin-panel label {
+    color: #cbd5e1;
+    font-size: 0.8rem;
+}
+
+.edit-pin-panel input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    background: #04050d;
+    color: #fff;
+    font-size: 1.1rem;
+    letter-spacing: 0.35em;
+}
+
+.edit-pin-panel input:focus {
+    border-color: #00f5d4;
+    outline: 2px solid rgba(0, 245, 212, 0.2);
+}
+
+.edit-dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.edit-primary-button,
+.edit-secondary-button {
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: 600 0.82rem 'Inter', sans-serif;
+    cursor: pointer;
+    transition: filter 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.edit-primary-button {
+    background: linear-gradient(110deg, #00f5d4, #9d4edd);
+    color: #04050d;
+}
+
+.edit-secondary-button {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+}
+
+.edit-primary-button:hover,
+.edit-secondary-button:hover,
+.edit-dialog-close:hover {
+    filter: brightness(1.15);
+}
+
+.edit-primary-button:disabled,
+.edit-secondary-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.edit-status {
+    min-height: 1.2em;
+    margin: 0;
+    color: #00f5d4;
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+
+.edit-status[data-kind="error"] {
+    color: #fb7185;
+}
+
+.edit-toolbar {
+    position: fixed;
+    right: 50%;
+    bottom: 18px;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: calc(100vw - 24px);
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 245, 212, 0.3);
+    border-radius: 16px;
+    background: rgba(9, 11, 26, 0.96);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    transform: translateX(50%);
+    backdrop-filter: blur(14px);
+}
+
+.edit-toolbar-label {
+    padding: 0 8px;
+    color: #00f5d4;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.edit-toolbar .edit-status {
+    max-width: 180px;
+}
+
+.editing-mode [contenteditable] {
+    outline: 1px dashed rgba(0, 245, 212, 0.75);
+    outline-offset: 3px;
+    cursor: text;
+}
+
+.editing-mode [contenteditable]:focus {
+    outline: 2px solid #00f5d4;
+    background-color: rgba(0, 245, 212, 0.06);
+}
+
+@media (max-width: 640px) {
+    .edit-toolbar {
+        right: 12px;
+        left: 12px;
+        flex-wrap: wrap;
+        transform: none;
+    }
+
+    .edit-toolbar-label {
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    .edit-toolbar .edit-status {
+        max-width: 100%;
+        flex-basis: 100%;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .edit-pin-overlay,
+    .edit-toolbar,
+    .edit-primary-button,
+    .edit-secondary-button {
+        transition-duration: 0.01ms !important;
+    }
+}

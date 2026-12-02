@@ -3,10 +3,13 @@
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="description" content="Portofolio Arya Kusuma, editor video dan desainer visual untuk proyek kreatif, VFX, dan motion graphics."/>
+  <meta name="theme-color" content="#04050d"/>
   <title>
    Arya Kusuma | Portofolio Editing &amp; Desain Kosmik
   </title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="edit-mode.css">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com">
   </script>
@@ -63,7 +66,7 @@
   <!-- 3. NAVIGASI MENGAMBANG (FLOATING NAVBAR)                              -->
   <!-- ===================================================================== -->
   <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
-   <nav class="max-w-6xl mx-auto glass-panel rounded-full px-5 py-3 flex items-center justify-between shadow-2xl">
+   <nav class="max-w-6xl mx-auto glass-panel rounded-full px-3 sm:px-5 py-3 flex items-center justify-between shadow-2xl">
     <a class="flex items-center gap-2.5 group" href="#beranda">
      <div class="w-9 h-9 rounded-full exoplanet-sphere flex items-center justify-center shadow-lg">
       <span class="relative z-10 font-display font-bold text-xs text-white">
@@ -78,29 +81,44 @@
      </span>
     </a>
     <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-     <a class="hover:text-nebula-cyan transition-colors" href="#beranda">
+     <a class="site-nav-link hover:text-nebula-cyan transition-colors" href="#beranda">
       Beranda
      </a>
-     <a class="hover:text-nebula-cyan transition-colors" href="#project">
+     <a class="site-nav-link hover:text-nebula-cyan transition-colors" href="#project">
       Project
      </a>
-     <a class="hover:text-nebula-cyan transition-colors" href="#keahlian">
+     <a class="site-nav-link hover:text-nebula-cyan transition-colors" href="#keahlian">
       Keahlian
      </a>
-     <a class="hover:text-nebula-cyan transition-colors" href="#perjalanan">
+     <a class="site-nav-link hover:text-nebula-cyan transition-colors" href="#perjalanan">
       Log Misi
      </a>
     </div>
-    <div class="flex items-center gap-2 sm:gap-3">
-     <button class="w-9 h-9 rounded-full bg-white/5 hover:bg-nebula-cyan/20 border border-white/10 text-nebula-cyan flex items-center justify-center transition-all cursor-pointer" id="replay-warp-btn" title="Ulangi Animasi Masuk Dimensi">
+    <div class="flex items-center gap-1 sm:gap-3">
+     <button aria-label="Aktifkan mode edit" class="w-9 h-9 rounded-full bg-white/5 hover:bg-nebula-cyan/20 border border-white/10 text-nebula-cyan flex items-center justify-center transition-all cursor-pointer" id="edit-mode-toggle" title="Aktifkan mode edit">
+      <i class="fa-solid fa-pen-to-square text-xs">
+      </i>
+     </button>
+     <button class="hidden sm:flex w-9 h-9 rounded-full bg-white/5 hover:bg-nebula-cyan/20 border border-white/10 text-nebula-cyan items-center justify-center transition-all cursor-pointer" id="replay-warp-btn" title="Ulangi Animasi Masuk Dimensi">
       <i class="fa-solid fa-sparkles text-xs">
       </i>
      </button>
-     <a class="px-4 sm:px-5 py-2 rounded-full bg-nebula-cyan/15 hover:bg-nebula-cyan text-nebula-cyan hover:text-space-950 border border-nebula-cyan/40 font-display font-semibold text-xs sm:text-sm transition-all" href="#kontak">
-      Hubungi Saya
+     <button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Buka menu navigasi" class="md:hidden w-9 h-9 rounded-full bg-white/5 hover:bg-nebula-cyan/20 border border-white/10 text-nebula-cyan flex items-center justify-center transition-all cursor-pointer" id="mobile-nav-toggle" type="button">
+      <i aria-hidden="true" class="fa-solid fa-bars text-xs"></i>
+     </button>
+     <a class="px-3 sm:px-5 py-2 rounded-full bg-nebula-cyan/15 hover:bg-nebula-cyan text-nebula-cyan hover:text-space-950 border border-nebula-cyan/40 font-display font-semibold text-xs sm:text-sm transition-all" href="#kontak">
+      <span class="hidden sm:inline">Hubungi Saya</span>
+      <span class="sm:hidden">Kontak</span>
      </a>
     </div>
    </nav>
+   <div class="mobile-nav-panel glass-panel rounded-2xl md:hidden" id="mobile-nav-panel" hidden>
+    <a class="site-nav-link" href="#beranda">Beranda</a>
+    <a class="site-nav-link" href="#project">Project</a>
+    <a class="site-nav-link" href="#keahlian">Keahlian</a>
+    <a class="site-nav-link" href="#perjalanan">Log Misi</a>
+    <a class="site-nav-link" href="#kontak">Kontak</a>
+   </div>
   </header>
   <!-- ===================================================================== -->
   <!-- 4. HERO SECTION: PLANET UTAMA & PROFIL                                -->
@@ -508,7 +526,7 @@
           halo@aryakusuma.orbit
          </span>
         </div>
-        <button class="px-3 py-2 rounded-xl bg-nebula-cyan/15 hover:bg-nebula-cyan text-nebula-cyan hover:text-space-950 text-xs font-bold transition-colors cursor-pointer shrink-0" onclick="copyEmailAddress()">
+        <button aria-label="Salin alamat email" class="px-3 py-2 rounded-xl bg-nebula-cyan/15 hover:bg-nebula-cyan text-nebula-cyan hover:text-space-950 text-xs font-bold transition-colors cursor-pointer shrink-0" onclick="copyEmailAddress()" type="button">
          <i class="fa-regular fa-copy mr-1">
          </i>
          Salin
@@ -517,10 +535,13 @@
       </div>
       <form class="md:col-span-7 space-y-4" id="contact-form">
        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" placeholder="Nama Anda" required="" type="text"/>
-        <input class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" placeholder="Alamat Email" required="" type="email"/>
+        <label class="sr-only" for="contact-name">Nama Anda</label>
+        <input autocomplete="name" class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" id="contact-name" name="name" placeholder="Nama Anda" required type="text"/>
+        <label class="sr-only" for="contact-email">Alamat Email</label>
+        <input autocomplete="email" class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" id="contact-email" name="email" placeholder="Alamat Email" required type="email"/>
        </div>
-       <select class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-nebula-cyan">
+       <label class="sr-only" for="contact-category">Kategori proyek</label>
+       <select class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-nebula-cyan" id="contact-category" name="category">
         <option value="video">
          Proyek Editing Video / VFX
         </option>
@@ -531,11 +552,12 @@
          Kolaborasi Editing &amp; Desain
         </option>
        </select>
-       <textarea class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" placeholder="Ceritakan konsep dimensi proyek Anda..." required="" rows="3"></textarea>
+       <label class="sr-only" for="contact-message">Ceritakan konsep proyek Anda</label>
+       <textarea class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" id="contact-message" name="message" placeholder="Ceritakan konsep dimensi proyek Anda..." required rows="3"></textarea>
        <button class="w-full py-3.5 rounded-xl bg-gradient-to-r from-nebula-cyan to-purple-500 text-space-950 font-display font-bold text-sm uppercase tracking-wider hover:opacity-95 transition-opacity cursor-pointer" type="submit">
         <i class="fa-solid fa-paper-plane mr-2">
         </i>
-        Kirim Transmisi
+        Buat Draf Email
        </button>
       </form>
      </div>
@@ -543,8 +565,8 @@
    </section>
   </main>
   <!-- Toast Notifikasi -->
-  <div class="fixed bottom-6 right-6 z-50 glass-panel px-5 py-3.5 rounded-2xl border border-nebula-cyan/40 text-white text-xs sm:text-sm flex items-center gap-3 shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notification">
-   <i class="fa-solid fa-circle-check text-nebula-cyan text-base">
+  <div aria-live="polite" class="fixed bottom-6 right-6 z-50 glass-panel px-5 py-3.5 rounded-2xl border border-nebula-cyan/40 text-white text-xs sm:text-sm flex items-center gap-3 shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notification" role="status">
+   <i class="fa-solid fa-circle-info text-nebula-cyan text-base">
    </i>
    <span id="toast-message">
     Notifikasi
@@ -634,6 +656,27 @@
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT: WARP DIMENSI & ORBIT 3D SLIDER                            -->
   <!-- ===================================================================== -->
+  <div aria-labelledby="edit-pin-title" aria-modal="true" class="edit-pin-overlay" id="edit-pin-dialog" role="dialog" hidden>
+   <form class="edit-pin-panel" id="edit-pin-form">
+    <button aria-label="Tutup" class="edit-dialog-close" id="edit-pin-close" type="button">×</button>
+    <p class="edit-eyebrow">Mode Edit</p>
+    <h2 id="edit-pin-title">Masukkan PIN</h2>
+    <p class="edit-description">PIN diperlukan sebelum menyimpan perubahan untuk semua pengunjung.</p>
+    <label for="edit-pin-input">PIN</label>
+    <input autocomplete="current-password" id="edit-pin-input" inputmode="numeric" maxlength="6" minlength="6" pattern="[0-9]{6}" required type="password">
+    <button class="edit-primary-button" id="edit-pin-submit" type="submit">Buka Mode Edit</button>
+    <p class="edit-status" id="edit-pin-status" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+  <div aria-label="Kontrol mode edit" class="edit-toolbar" id="edit-toolbar" hidden>
+   <span class="edit-toolbar-label"><i class="fa-solid fa-pen-to-square"></i> Mode edit aktif</span>
+   <button class="edit-primary-button" id="edit-save-button" type="button">Simpan</button>
+   <button class="edit-secondary-button" id="edit-cancel-button" type="button">Batalkan</button>
+   <button aria-label="Keluar dari mode edit" class="edit-secondary-button edit-exit-button" id="edit-exit-button" type="button">Keluar</button>
+   <span class="edit-status" id="edit-save-status" role="status" aria-live="polite"></span>
+  </div>
+  <script src="supabase-config.js"></script>
   <script src="script.js"></script>
+  <script src="edit-mode.js"></script>
  </body>
 </html>
