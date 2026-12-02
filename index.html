@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Arya Kusuma | Portofolio Editing &amp; Desain Kosmik
+  </title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+  <script src="tailwind.config.js"></script>
+  <link rel="stylesheet" href="style.css">
+ </head>
+ <body class="antialiased selection:bg-nebula-cyan selection:text-space-950">
+  <!-- ===================================================================== -->
+  <!-- 1. LAYAR PORTAL MASUK DIMENSI LAIN (DIMENSIONAL WARP INTRO)           -->
+  <!-- ===================================================================== -->
+  <div class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-space-950 overflow-hidden" id="warp-intro">
+   <canvas class="absolute inset-0 w-full h-full" id="warp-canvas">
+   </canvas>
+   <div class="relative z-10 flex flex-col items-center text-center px-6 max-w-xl">
+    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-nebula-cyan/60 flex items-center justify-center mb-6 shadow-[0_0_50px_rgba(0,245,212,0.4)] animate-pulse-glow bg-space-950/60 backdrop-blur-md">
+     <i class="fa-solid fa-wand-magic-sparkles text-3xl sm:text-4xl text-nebula-cyan">
+     </i>
+    </div>
+    <span class="text-xs font-display uppercase tracking-[0.35em] text-nebula-cyan mb-3">
+     Koordinat Dimensi Ditemukan
+    </span>
+    <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4 leading-tight">
+     Melintasi Orbit
+     <span class="text-transparent bg-clip-text bg-gradient-to-r from-nebula-cyan via-purple-400 to-nebula-pink">
+      Kreativitas
+     </span>
+    </h1>
+    <p class="text-slate-300 text-sm sm:text-base mb-8 leading-relaxed">
+     Selamat datang di semesta visual Arya Kusuma. Klik tombol di bawah untuk melompat masuk ke dimensi karya editing video dan desain.
+    </p>
+    <button class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-nebula-cyan to-purple-500 text-space-950 font-display font-bold text-sm sm:text-base tracking-wider uppercase shadow-[0_0_35px_rgba(0,245,212,0.5)] hover:shadow-[0_0_55px_rgba(0,245,212,0.85)] hover:scale-105 transition-all duration-300 cursor-pointer" id="enter-dimension-btn">
+     <span>
+      Masuk ke Dimensi Karya
+     </span>
+     <i class="fa-solid fa-rocket group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+     </i>
+    </button>
+   </div>
+  </div>
+  <!-- ===================================================================== -->
+  <!-- 2. LATAR BELAKANG ANTARIKSA & EFEK KURSOR                             -->
+  <!-- ===================================================================== -->
+  <canvas class="fixed inset-0 w-full h-full pointer-events-none z-0" id="space-bg-canvas">
+  </canvas>
+  <div class="fixed top-0 left-0 w-96 h-96 rounded-full bg-nebula-purple/15 blur-[110px] pointer-events-none z-0 transition-transform duration-300" id="cursor-glow">
+  </div>
+  <!-- ===================================================================== -->
+  <!-- 3. NAVIGASI MENGAMBANG (FLOATING NAVBAR)                              -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+   <nav class="max-w-6xl mx-auto glass-panel rounded-full px-5 py-3 flex items-center justify-between shadow-2xl">
+    <a class="flex items-center gap-2.5 group" href="#beranda">
+     <div class="w-9 h-9 rounded-full exoplanet-sphere flex items-center justify-center shadow-lg">
+      <span class="relative z-10 font-display font-bold text-xs text-white">
+       AK
+      </span>
+     </div>
+     <span class="font-display font-bold text-base sm:text-lg tracking-wider text-white group-hover:text-nebula-cyan transition-colors">
+      ARYA
+      <span class="text-nebula-cyan">
+       .ORBIT
+      </span>
+     </span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+     <a class="hover:text-nebula-cyan transition-colors" href="#beranda">
+      Beranda
+     </a>
+     <a class="hover:text-nebula-cyan transition-colors" href="#project">
+      Project
+     </a>
+     <a class="hover:text-nebula-cyan transition-colors" href="#keahlian">
+      Keahlian
+     </a>
+     <a class="hover:text-nebula-cyan transition-colors" href="#perjalanan">
+      Log Misi
+     </a>
+    </div>
+    <div class="flex items-center gap-2 sm:gap-3">
+     <button class="w-9 h-9 rounded-full bg-white/5 hover:bg-nebula-cyan/20 border border-white/10 text-nebula-cyan flex items-center justify-center transition-all cursor-pointer" id="replay-warp-btn" title="Ulangi Animasi Masuk Dimensi">
+      <i class="fa-solid fa-sparkles text-xs">
+      </i>
+     </button>
+     <a class="px-4 sm:px-5 py-2 rounded-full bg-nebula-cyan/15 hover:bg-nebula-cyan text-nebula-cyan hover:text-space-950 border border-nebula-cyan/40 font-display font-semibold text-xs sm:text-sm transition-all" href="#kontak">
+      Hubungi Saya
+     </a>
+    </div>
+   </nav>
+  </header>
+  <!-- ===================================================================== -->
+  <!-- 4. HERO SECTION: PLANET UTAMA & PROFIL                                -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10">
+   <section class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6" id="beranda">
+    <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+     <!-- Kolom Teks -->
+     <div class="lg:col-span-7 text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-xs font-medium mb-6">
+       <span class="w-2 h-2 rounded-full bg-nebula-cyan animate-ping">
+       </span>
+       Tersedia untuk Proyek Komersial &amp; Kolaborasi
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight mb-6">
+       ARYA KUSUMA
+       <br/>
+       <span class="text-transparent bg-clip-text bg-gradient-to-r from-nebula-cyan via-purple-400 to-nebula-pink">
+        Visual Alchemist &amp; Motion Editor
+       </span>
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+       Meracik ritme sinematik, efek visual (VFX), dan identitas desain grafis yang membawa audiens melintasi dimensi imajinasi baru. Spesialis dalam penceritaan visual berdaya pikat tinggi.
+      </p>
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10">
+       <a class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-nebula-cyan to-teal-400 text-space-950 font-display font-bold text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(0,245,212,0.35)] hover:scale-105 transition-transform" href="#project">
+        Jelajahi Project
+       </a>
+       <a class="px-7 py-3.5 rounded-2xl glass-panel text-white font-display font-semibold text-sm uppercase tracking-wider hover:border-nebula-cyan/50 transition-all" href="#kontak">
+        Kirim Sinyal
+       </a>
+      </div>
+      <!-- Statistik Singkat -->
+      <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10">
+       <div>
+        <div class="font-display text-2xl sm:text-3xl font-bold text-white">
+         5+
+        </div>
+        <div class="text-xs text-slate-400">
+         Tahun di Orbit
+        </div>
+       </div>
+       <div>
+        <div class="font-display text-2xl sm:text-3xl font-bold text-nebula-cyan">
+         120+
+        </div>
+        <div class="text-xs text-slate-400">
+         Misi Selesai
+        </div>
+       </div>
+       <div>
+        <div class="font-display text-2xl sm:text-3xl font-bold text-purple-400">
+         15M+
+        </div>
+        <div class="text-xs text-slate-400">
+         Total Tayangan
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Kolom Visual Planet Interaktif -->
+     <div class="lg:col-span-5 flex items-center justify-center">
+      <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center transition-transform duration-300 ease-out" id="interactive-planet-wrapper">
+       <!-- Orbit Luar -->
+       <div class="absolute inset-0 rounded-full border border-dashed border-white/15 animate-orbit-slow">
+        <div class="w-4 h-4 rounded-full bg-nebula-cyan shadow-[0_0_15px_#00f5d4] absolute -top-2 left-1/2 -translate-x-1/2">
+        </div>
+       </div>
+       <!-- Orbit Dalam -->
+       <div class="absolute inset-8 rounded-full border border-purple-400/20 animate-orbit-reverse">
+        <div class="w-3 h-3 rounded-full bg-nebula-pink shadow-[0_0_12px_#f72585] absolute -bottom-1.5 left-1/2 -translate-x-1/2">
+        </div>
+       </div>
+       <!-- Cincin Planet -->
+       <div class="planet-ring absolute w-[125%] h-36 pointer-events-none z-20">
+       </div>
+       <!-- Bola Planet -->
+       <div class="exoplanet-sphere w-48 h-48 sm:w-64 sm:h-64 rounded-full z-10 flex items-center justify-center animate-float">
+        <div class="relative z-10 text-center px-4">
+         <span class="text-[10px] font-display uppercase tracking-[0.25em] text-cyan-200/80 block mb-1">
+          Planet
+         </span>
+         <span class="font-display font-bold text-lg sm:text-xl text-white tracking-wider">
+          KARYA-09
+         </span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- ===================================================================== -->
+   <!-- 5. PROJECT PILIHAN: EDITING VIDEO & DESAIN BERSAMPINGAN               -->
+   <!-- ===================================================================== -->
+   <section class="py-20 px-4 sm:px-6 relative" id="project">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-display font-bold uppercase tracking-[0.3em] text-nebula-cyan block mb-3">
+       Galaksi Karya Terkurasi
+      </span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4">
+       Project Pilihan
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base">
+       Geser atau putar masing-masing orbit di bawah untuk menjelajahi dimensi
+       <span class="text-purple-300 font-medium">
+        Editing Video
+       </span>
+       dan
+       <span class="text-nebula-cyan font-medium">
+        Desain
+       </span>
+       secara berdampingan.
+      </p>
+     </div>
+     <!-- Grid Bersampingan (2 Kolom pada layar besar tanpa background kotak) -->
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+      <!-- KOLOM KIRI: DIMENSI EDITING VIDEO -->
+      <div class="p-2 sm:p-4 flex flex-col items-center relative">
+       <div class="w-full flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300">
+          <i class="fa-solid fa-film">
+          </i>
+         </div>
+         <div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+           Editing Video
+          </h3>
+          <p class="text-xs text-slate-400">
+           Sinematik, VFX &amp; Motion Reel
+          </p>
+         </div>
+        </div>
+        <div class="flex items-center gap-2">
+         <button aria-label="Slide Video Sebelumnya" class="w-9 h-9 rounded-full bg-white/5 hover:bg-purple-500/30 border border-white/10 text-white flex items-center justify-center transition-colors cursor-pointer" onclick="rotateOrbit('video', -1)">
+          <i class="fa-solid fa-chevron-left text-xs">
+          </i>
+         </button>
+         <button aria-label="Slide Video Berikutnya" class="w-9 h-9 rounded-full bg-white/5 hover:bg-purple-500/30 border border-white/10 text-white flex items-center justify-center transition-colors cursor-pointer" onclick="rotateOrbit('video', 1)">
+          <i class="fa-solid fa-chevron-right text-xs">
+          </i>
+         </button>
+        </div>
+       </div>
+       <!-- Panggung Orbit 3D Video -->
+       <div class="w-full h-[370px] sm:h-[400px] relative flex items-center justify-center select-none overflow-hidden" id="orbit-viewport-video">
+        <div class="orbit-stage relative w-full h-full flex items-center justify-center" id="projects-orbit-video">
+        </div>
+       </div>
+       <!-- Indikator Titik Video -->
+       <div class="flex items-center justify-center gap-2 mt-3" id="slider-dots-video">
+       </div>
+      </div>
+      <!-- KOLOM KANAN: DIMENSI DESAIN -->
+      <div class="p-2 sm:p-4 flex flex-col items-center relative">
+       <div class="w-full flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-2xl bg-nebula-cyan/15 border border-nebula-cyan/30 flex items-center justify-center text-nebula-cyan">
+          <i class="fa-solid fa-pen-nib">
+          </i>
+         </div>
+         <div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+           Desain
+          </h3>
+          <p class="text-xs text-slate-400">
+           Brand System, Key Art &amp; UI
+          </p>
+         </div>
+        </div>
+        <div class="flex items-center gap-2">
+         <button aria-label="Slide Desain Sebelumnya" class="w-9 h-9 rounded-full bg-white/5 hover:bg-nebula-cyan/30 border border-white/10 text-white flex items-center justify-center transition-colors cursor-pointer" onclick="rotateOrbit('design', -1)">
+          <i class="fa-solid fa-chevron-left text-xs">
+          </i>
+         </button>
+         <button aria-label="Slide Desain Berikutnya" class="w-9 h-9 rounded-full bg-white/5 hover:bg-nebula-cyan/30 border border-white/10 text-white flex items-center justify-center transition-colors cursor-pointer" onclick="rotateOrbit('design', 1)">
+          <i class="fa-solid fa-chevron-right text-xs">
+          </i>
+         </button>
+        </div>
+       </div>
+       <!-- Panggung Orbit 3D Desain -->
+       <div class="w-full h-[370px] sm:h-[400px] relative flex items-center justify-center select-none overflow-hidden" id="orbit-viewport-design">
+        <div class="orbit-stage relative w-full h-full flex items-center justify-center" id="projects-orbit-design">
+        </div>
+       </div>
+       <!-- Indikator Titik Desain -->
+       <div class="flex items-center justify-center gap-2 mt-3" id="slider-dots-design">
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- ===================================================================== -->
+   <!-- 6. RASI KEAHLIAN (TOOLS & EXPERTISE)                                  -->
+   <!-- ===================================================================== -->
+   <section class="py-20 px-4 sm:px-6" id="keahlian">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-display font-bold uppercase tracking-[0.3em] text-purple-400 block mb-3">
+       Instrumen Pesawat Kreatif
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+       Rasi Keahlian &amp; Perangkat
+      </h2>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Kartu Video Editing -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 text-xl">
+         <i class="fa-solid fa-clapperboard">
+         </i>
+        </div>
+        <div>
+         <h3 class="font-display text-xl font-bold text-white">
+          Post-Production &amp; VFX
+         </h3>
+         <p class="text-xs text-slate-400">
+          Editing ritmis, color grading &amp; compositing
+         </p>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <div>
+         <div class="flex justify-between text-xs font-medium mb-1.5">
+          <span class="text-slate-200">
+           Adobe Premiere Pro
+          </span>
+          <span class="text-nebula-cyan">
+           96%
+          </span>
+         </div>
+         <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-purple-500 to-nebula-cyan w-[96%] rounded-full">
+          </div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-xs font-medium mb-1.5">
+          <span class="text-slate-200">
+           Adobe After Effects (Motion &amp; VFX)
+          </span>
+          <span class="text-nebula-cyan">
+           92%
+          </span>
+         </div>
+         <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-purple-500 to-nebula-cyan w-[92%] rounded-full">
+          </div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-xs font-medium mb-1.5">
+          <span class="text-slate-200">
+           DaVinci Resolve Studio
+          </span>
+          <span class="text-nebula-cyan">
+           88%
+          </span>
+         </div>
+         <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-purple-500 to-nebula-cyan w-[88%] rounded-full">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Kartu Desain -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-nebula-cyan/15 border border-nebula-cyan/30 flex items-center justify-center text-nebula-cyan text-xl">
+         <i class="fa-solid fa-bezier-curve">
+         </i>
+        </div>
+        <div>
+         <h3 class="font-display text-xl font-bold text-white">
+          Visual Design &amp; 3D
+         </h3>
+         <p class="text-xs text-slate-400">
+          Identitas merek, key visual &amp; antarmuka
+         </p>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <div>
+         <div class="flex justify-between text-xs font-medium mb-1.5">
+          <span class="text-slate-200">
+           Adobe Photoshop &amp; Illustrator
+          </span>
+          <span class="text-nebula-cyan">
+           95%
+          </span>
+         </div>
+         <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-nebula-cyan to-nebula-pink w-[95%] rounded-full">
+          </div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-xs font-medium mb-1.5">
+          <span class="text-slate-200">
+           Figma (UI/UX &amp; Design System)
+          </span>
+          <span class="text-nebula-cyan">
+           90%
+          </span>
+         </div>
+         <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-nebula-cyan to-nebula-pink w-[90%] rounded-full">
+          </div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-xs font-medium mb-1.5">
+          <span class="text-slate-200">
+           Blender 3D
+          </span>
+          <span class="text-nebula-cyan">
+           82%
+          </span>
+         </div>
+         <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-nebula-cyan to-nebula-pink w-[82%] rounded-full">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- ===================================================================== -->
+   <!-- 7. LOG MISI (PENGALAMAN KARIER)                                       -->
+   <!-- ===================================================================== -->
+   <section class="py-20 px-4 sm:px-6" id="perjalanan">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-14">
+      <span class="text-xs font-display font-bold uppercase tracking-[0.3em] text-nebula-cyan block mb-3">
+       Jejak Lintasan Orbit
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+       Log Misi &amp; Pengalaman
+      </h2>
+     </div>
+     <div class="space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+       <div>
+        <span class="text-xs font-display font-bold text-nebula-cyan">
+         2024 — SEKARANG
+        </span>
+        <h3 class="font-display text-xl font-bold text-white mt-1">
+         Senior Motion &amp; Visual Director
+        </h3>
+        <p class="text-sm text-slate-400 mt-1">
+         Nebula Creative Studio • Jakarta
+        </p>
+       </div>
+       <p class="text-xs sm:text-sm text-slate-300 max-w-md">
+        Memimpin arahan visual kampanye peluncuran merek digital, iklan komersial berkecepatan tinggi, dan desain sistem grafis.
+       </p>
+      </div>
+      <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+       <div>
+        <span class="text-xs font-display font-bold text-purple-400">
+         2021 — 2024
+        </span>
+        <h3 class="font-display text-xl font-bold text-white mt-1">
+         Lead Video Editor &amp; Graphic Designer
+        </h3>
+        <p class="text-sm text-slate-400 mt-1">
+         Astral Media Production
+        </p>
+       </div>
+       <p class="text-xs sm:text-sm text-slate-300 max-w-md">
+        Menangani pascaproduksi video musik, dokumenter pendek, serta perancangan poster utama dan identitas visual acara.
+       </p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- ===================================================================== -->
+   <!-- 8. TRANSMIT SIGNAL (KONTAK)                                           -->
+   <!-- ===================================================================== -->
+   <section class="py-20 px-4 sm:px-6" id="kontak">
+    <div class="max-w-4xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 border border-nebula-cyan/25">
+     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-5">
+       <span class="text-xs font-display font-bold uppercase tracking-[0.25em] text-nebula-cyan block mb-2">
+        Saluran Komunikasi
+       </span>
+       <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">
+        Siap Memulai Misi Baru?
+       </h2>
+       <p class="text-slate-300 text-sm leading-relaxed mb-6">
+        Kirimkan detail proyek editing video atau desain visual Anda. Mari ciptakan karya yang melampaui batas imajinasi.
+       </p>
+       <div class="p-4 rounded-2xl bg-space-950/70 border border-white/10 flex items-center justify-between gap-2">
+        <div class="truncate">
+         <span class="text-[10px] text-slate-400 block">
+          Email Langsung
+         </span>
+         <span class="text-xs sm:text-sm font-medium text-white" id="email-text">
+          halo@aryakusuma.orbit
+         </span>
+        </div>
+        <button class="px-3 py-2 rounded-xl bg-nebula-cyan/15 hover:bg-nebula-cyan text-nebula-cyan hover:text-space-950 text-xs font-bold transition-colors cursor-pointer shrink-0" onclick="copyEmailAddress()">
+         <i class="fa-regular fa-copy mr-1">
+         </i>
+         Salin
+        </button>
+       </div>
+      </div>
+      <form class="md:col-span-7 space-y-4" id="contact-form">
+       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" placeholder="Nama Anda" required="" type="text"/>
+        <input class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" placeholder="Alamat Email" required="" type="email"/>
+       </div>
+       <select class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-nebula-cyan">
+        <option value="video">
+         Proyek Editing Video / VFX
+        </option>
+        <option value="design">
+         Proyek Desain Grafis / UI
+        </option>
+        <option value="both">
+         Kolaborasi Editing &amp; Desain
+        </option>
+       </select>
+       <textarea class="w-full px-4 py-3 rounded-xl bg-space-950/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-nebula-cyan" placeholder="Ceritakan konsep dimensi proyek Anda..." required="" rows="3"></textarea>
+       <button class="w-full py-3.5 rounded-xl bg-gradient-to-r from-nebula-cyan to-purple-500 text-space-950 font-display font-bold text-sm uppercase tracking-wider hover:opacity-95 transition-opacity cursor-pointer" type="submit">
+        <i class="fa-solid fa-paper-plane mr-2">
+        </i>
+        Kirim Transmisi
+       </button>
+      </form>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Toast Notifikasi -->
+  <div class="fixed bottom-6 right-6 z-50 glass-panel px-5 py-3.5 rounded-2xl border border-nebula-cyan/40 text-white text-xs sm:text-sm flex items-center gap-3 shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notification">
+   <i class="fa-solid fa-circle-check text-nebula-cyan text-base">
+   </i>
+   <span id="toast-message">
+    Notifikasi
+   </span>
+  </div>
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-white/10 py-8 px-6 text-center text-xs text-slate-500">
+   <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p>
+     © 2026 ARYA KUSUMA — Visual Alchemist &amp; Motion Editor. Seluruh Hak Cipta Dilindungi.
+    </p>
+    <p class="text-slate-400">
+     Dirancang di Orbit Planet Karya-09
+     <span class="text-nebula-cyan">
+      ✦
+     </span>
+    </p>
+   </div>
+  </footer>
+  <!-- ===================================================================== -->
+  <!-- MODAL DETAIL PROYEK (SIMULASI PLAYER & STUDI KASUS)                   -->
+  <!-- ===================================================================== -->
+  <div class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-space-950/85 backdrop-blur-md" id="project-modal">
+   <div class="glass-panel rounded-3xl max-w-2xl w-full overflow-hidden border border-nebula-cyan/30 shadow-[0_0_50px_rgba(0,245,212,0.2)]">
+    <!-- Header Visual Planet / Simulasi Player -->
+    <div class="relative h-56 sm:h-72 w-full flex flex-col items-center justify-center overflow-hidden p-6" id="modal-visual-stage">
+     <button aria-label="Tutup Modal" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-space-950/70 hover:bg-nebula-cyan text-white hover:text-space-950 flex items-center justify-center transition-colors cursor-pointer" onclick="closeProjectModal()">
+      <i class="fa-solid fa-xmark">
+      </i>
+     </button>
+     <!-- Simulasi Pemutar / Waveform -->
+     <div class="w-20 h-20 rounded-full flex items-center justify-center text-3xl text-white shadow-2xl mb-4 animate-float" id="modal-planet-icon">
+     </div>
+     <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-space-950/60 backdrop-blur-md border border-white/15 text-xs text-white">
+      <span class="w-2 h-2 rounded-full bg-nebula-cyan animate-ping">
+      </span>
+      <span id="modal-preview-badge">
+       Pratinjau Dimensi 4K • 60 FPS
+      </span>
+     </div>
+     <!-- Simulasi Timeline Bar -->
+     <div class="absolute bottom-0 left-0 right-0 px-6 py-3 bg-gradient-to-t from-space-950 to-transparent">
+      <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+       <div class="h-full bg-nebula-cyan w-1/3 rounded-full transition-all duration-1000" id="modal-timeline-bar">
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Konten Detail -->
+    <div class="p-6 sm:p-8">
+     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <span class="text-xs font-display font-bold uppercase tracking-wider text-nebula-cyan" id="modal-category">
+      </span>
+      <span class="text-xs text-slate-400" id="modal-year">
+      </span>
+     </div>
+     <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3" id="modal-title">
+     </h3>
+     <p class="text-slate-300 text-sm leading-relaxed mb-6" id="modal-description">
+     </p>
+     <div class="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-space-950/60 border border-white/5 mb-6 text-xs">
+      <div>
+       <span class="text-slate-400 block mb-1">
+        Perangkat Utama
+       </span>
+       <span class="text-white font-semibold" id="modal-tools">
+       </span>
+      </div>
+      <div>
+       <span class="text-slate-400 block mb-1">
+        Pencapaian
+       </span>
+       <span class="text-nebula-gold font-semibold" id="modal-impact">
+       </span>
+      </div>
+     </div>
+     <div class="flex justify-end">
+      <button class="px-6 py-3 rounded-xl bg-nebula-cyan text-space-950 font-display font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors cursor-pointer" onclick="closeProjectModal()">
+       Tutup Pratinjau
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: WARP DIMENSI & ORBIT 3D SLIDER                            -->
+  <!-- ===================================================================== -->
+  <script src="script.js"></script>
+ </body>
+</html>
