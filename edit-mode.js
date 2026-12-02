@@ -30,7 +30,14 @@ async function callEditorApi(route, options = {}) {
     if (options.body) headers.set('Content-Type', 'application/json');
     if (editSessionToken) headers.set('Authorization', `Bearer ${editSessionToken}`);
 
-    const response = await fetch(`${editorApiBase}/${route}`, { ...options, headers });
+    let response;
+    try {
+        response = await fetch(`${editorApiBase}/${route}`, { ...options, headers });
+    } catch (error) {
+        console.error('Permintaan ke Edge Function gagal:', error);
+        throw new Error('Tidak dapat menghubungi Edge Function. Periksa koneksi, deployment admin-api, dan ADMIN_ALLOWED_ORIGIN.');
+    }
+
     let result;
     try {
         result = await response.json();

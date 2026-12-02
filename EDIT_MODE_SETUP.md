@@ -26,7 +26,7 @@ Hubungkan Supabase CLI ke project, lalu jalankan migrasi:
 
 ```text
 supabase login
-supabase link --project-ref PROJECT_REF
+supabase link --project-ref lvrcxbawyxgbsndyuvwc
 supabase db push
 ```
 
@@ -34,7 +34,7 @@ Di Supabase Dashboard, buka **Edge Functions → Secrets** dan tambahkan:
 
 - `ADMIN_PIN`: PIN enam digit untuk membuka mode edit.
 - `ADMIN_SESSION_SECRET`: secret acak minimal 32 byte; buat nilainya secara lokal dan jangan commit.
-- `ADMIN_ALLOWED_ORIGIN`: origin situs, misalnya `https://okjnd-gif.github.io` (tanpa path atau garis miring di akhir).
+- `ADMIN_ALLOWED_ORIGIN`: origin situs yang benar-benar dipakai pengunjung, misalnya `https://okjnd-gif.github.io` (hanya skema dan host, tanpa path atau garis miring di akhir).
 
 `SUPABASE_URL` dan secret key Supabase disediakan oleh Supabase untuk Edge Function. Jangan pernah mengekspos secret/service role key ke browser atau GitHub. Jika secret sesi pernah dibagikan, buat secret baru dan jangan gunakan kembali nilai tersebut.
 
@@ -45,6 +45,10 @@ supabase functions deploy admin-api
 ```
 
 `supabase/config.toml` menonaktifkan verifikasi JWT bawaan untuk function ini karena function memakai token sesi acak sendiri. Operasi edit memvalidasi sesi di server; konten publik hanya bisa dibaca.
+
+### Jika login menampilkan CORS dan `404 preflight`
+
+Function belum tersedia pada URL yang dipanggil (belum dideploy, atau nama/path function tidak cocok). Kode `admin-api` sudah menjawab request `OPTIONS`; jangan mengatasi 404 dengan membuka akses tulis publik. Pastikan `admin-api` muncul sebagai **Deployed** di Supabase Dashboard → **Edge Functions**, lalu cocokkan `ADMIN_ALLOWED_ORIGIN` dengan origin situs. Setelah konfigurasi selesai, coba login lagi; jika masih gagal, periksa Project Reference ID dan origin yang dipakai situs.
 
 Setelah deploy dan konfigurasi selesai, buka situs portofolio lalu tekan ikon pensil di navigasi. Masukkan PIN untuk mengaktifkan mode edit, ubah teks langsung pada halaman, lalu tekan **Simpan** untuk menerapkan perubahan bagi semua pengunjung. **Batalkan** membuang perubahan yang belum disimpan.
 
